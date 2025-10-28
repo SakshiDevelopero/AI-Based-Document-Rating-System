@@ -1,0 +1,463 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+
+  --primary: 221.2 83% 53.3%;
+  --primary-foreground: 210 40% 98%;
+
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 221.2 83% 53.3%;
+
+  --radius: 0.5rem;
+
+  /* Theme colors - Blue Theme (Default) */
+  --theme-primary: 220 70% 30%;   /* #21325B - Dark Blue */
+  --theme-dark: 218 42% 25%;      /* #21325B - Dark Blue */
+  --theme-medium: 218 40% 35%;    /* Medium Blue */
+  --theme-light: 218 30% 70%;     /* Light Blue */
+  --theme-accent: 213 94% 68%;    /* Accent Blue */
+  --theme-lighter: 218 30% 90%;   /* Lighter Blue */
+  --theme-lightest: 218 30% 97%;  /* Lightest Blue */
+
+  /* Sidebar specific colors - updated to match screenshots */
+  --sidebar-bg: 0 0% 100%;  
+  --sidebar-item-hover: 218 100% 97%;
+  --sidebar-item-active: 220 70% 30%;
+  --sidebar-item-active-text: 0 0% 100%;
+  --sidebar-dropdown-bg: 0 0% 98%;
+  --sidebar-dropdown-active: 220 70% 30%;
+  --sidebar-footer-bg: 220 70% 30%;
+  --sidebar-footer-text: 0 0% 100%;
+  --sidebar-top-item-bg: 220 70% 30%;
+  --sidebar-top-item-text: 0 0% 100%;
+  --sidebar-dropdown-text: 220 70% 30%;
+  --sidebar-dropdown-hover: 218 100% 97%;
+  --sidebar-dropdown-border: 214 100% 85%;
+}
+
+.theme-red {
+  /* Red Theme */
+  --theme-primary: 0 70% 25%;     /* #800000 - Dark Red */
+  --theme-dark: 0 100% 25%;       /* #800000 - Dark Red */
+  --theme-medium: 0 90% 35%;      /* Medium Red */
+  --theme-light: 0 70% 70%;       /* Light Red */
+  --theme-accent: 0 94% 68%;      /* Accent Red */
+  --theme-lighter: 0 70% 90%;     /* Lighter Red */
+  --theme-lightest: 0 70% 97%;    /* Lightest Red */
+
+  /* Update primary color to match theme */
+  --primary: 0 70% 25%;
+
+  --sidebar-bg: 0 0% 100%;
+  --sidebar-item-hover: 0 60% 95%;
+  --sidebar-item-active: 0 70% 25%;
+  --sidebar-item-active-text: 0 0% 100%;
+  --sidebar-dropdown-bg: 0 60% 98%;
+  --sidebar-footer-bg: 0 70% 25%;
+  --sidebar-footer-text: 0 0% 100%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+/* Card and heading title styling */
+.card-title, h1, h2, h3, h4, h5, h6 {
+  color: hsl(var(--theme-dark));
+}
+
+/* Custom component styles using theme variables */
+.header-gradient {
+  background-color: hsl(var(--theme-dark));
+  color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.login-container {
+  background-color: white;
+}
+
+.sidebar {
+  background: hsl(var(--sidebar-bg));
+  color: hsl(var(--theme-dark));
+  height: 100vh;
+  width: 16rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding-top: 4rem;
+  overflow-y: auto;
+  transition: all 0.3s ease-in-out;
+  z-index: 10;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar-collapsed {
+  transform: translateX(-100%);
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  transition: all 0.2s;
+  cursor: pointer;
+  font-weight: 500;
+  background: hsl(var(--theme-darkest));
+}
+
+.sidebar-item:hover {
+  color: hsl(var(--theme-primary));
+  box-shadow: 0 2px 8px hsla(var(--theme-primary), 0.08);
+}
+
+.sidebar-item-active {
+  background: hsl(var(--sidebar-item-active));
+  color: hsl(var(--sidebar-item-active-text));
+  box-shadow: 0 2px 8px hsla(var(--theme-primary), 0.12);
+}
+
+.sidebar-dropdown {
+  position: relative;
+  border-radius: 0.375rem;
+  overflow: hidden;
+  background: hsl(var(--sidebar-dropdown-bg));
+  margin-bottom: 0.25rem;
+}
+
+.sidebar-dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 0.625rem 0.75rem;
+  transition: all 0.2s;
+  border-radius: 0.375rem;
+  color: hsl(var(--theme-dark));
+  background: transparent;
+  cursor: pointer;
+  margin-bottom: 0.25rem;
+  width: 100%;
+}
+
+.sidebar-dropdown-item:hover {
+  color: hsl(var(--theme-primary));
+  background: hsla(var(--sidebar-item-hover), 0.5);
+}
+
+.sidebar-dropdown-active {
+  background: hsl(var(--sidebar-item-active)) !important;
+  color: hsl(var(--sidebar-item-active-text)) !important;
+}
+
+/* Nested dropdown styles */
+.sidebar-nested-dropdown {
+  position: relative;
+  border-radius: 0.375rem;
+  overflow: hidden;
+  background: hsl(var(--sidebar-dropdown-bg));
+}
+
+.sidebar-nested-dropdown .sidebar-dropdown-item {
+  padding-left: 1rem;
+}
+
+.sidebar-nested-dropdown .sidebar-dropdown-item.nested-level-2 {
+  padding-left: 2rem;
+}
+
+.sidebar-nested-dropdown .sidebar-dropdown-active,
+.sidebar-dropdown-item.sidebar-dropdown-active {
+  background: hsl(var(--sidebar-item-active));
+  color: hsl(var(--sidebar-item-active-text));
+}
+
+.sidebar-nested-dropdown ul {
+  background: hsl(var(--theme-medium));
+  border-radius: 0.375rem;
+}
+
+.sidebar-nested-dropdown button {
+  width: 100%;
+  text-align: left;
+}
+
+.footer {
+  background: hsl(var(--sidebar-footer-bg));
+  color: hsl(var(--sidebar-footer-text));
+  padding: 1rem 0.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  border-top: 1px solid hsl(var(--border));
+  margin-top: auto;
+}
+
+.content-area {
+  margin-left: 0;
+  padding-top: 4rem; 
+  transition: all 0.3s ease-in-out;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.content-area-with-sidebar {
+  margin-left: 16rem;
+}
+
+.content-area-expanded {
+  margin-left: 4rem;
+}
+
+.navbar {
+  background-color: white;
+  color: hsl(var(--theme-dark));
+  height: 4rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Animation effects */
+.hover-glow {
+  transition: all 0.2s;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 15px hsla(var(--theme-primary), 0.5);
+}
+
+.button-glow {
+  transition: all 0.3s;
+}
+
+.button-glow:hover {
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+  transform: translateY(-1px);
+}
+
+.theme-button {
+  background-color: hsl(var(--theme-primary));
+  color: white;
+}
+
+.theme-button:hover {
+  background-color: hsl(var(--theme-medium));
+}
+
+/* Enhanced dropdown styles */
+.sidebar-dropdown {
+  position: relative;
+  border-radius: 0.375rem;
+  overflow: hidden;
+  background-color: hsla(var(--theme-lightest),0.7);
+}
+
+/* Enhanced logout button visibility */
+.logout-button {
+  background-color: white;
+  color: hsl(var(--theme-dark));
+  border: 1px solid hsl(var(--theme-dark));
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.logout-button:hover {
+  background-color: hsl(var(--theme-dark));
+  color: white;
+}
+
+/* Card styling with theme-based gradients */
+.card-header-gradient {
+  background-image: linear-gradient(to right, hsla(var(--theme-lightest),1), hsla(var(--theme-lighter),1));
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+
+/* Login page styling */
+.login-header {
+  background: linear-gradient(135deg, hsl(var(--theme-dark)), hsl(var(--theme-medium)));
+  color: white;
+  padding: 1.5rem;
+  /* border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem; */
+  text-align: center;
+}
+
+.login-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.login-header p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* Add these styles for the login page header text */
+
+/* Company name styling */
+.login-company-title {
+  background-color: hsl(var(--theme-dark)) !important; /* Use theme variable */
+  color: white;
+  padding: 1.5rem;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 0;
+}
+
+/* Welcome text styling */
+.login-welcome-text {
+  background-color: hsl(var(--theme-lightest));
+  color: hsl(var(--theme-dark));
+  padding: 1rem;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+/* Company name styling - top banner */
+.login-top-banner {
+  background-color: hsl(var(--theme-dark)) !important;
+  color: white;
+  padding: 2rem;
+  width: 100%;
+  text-align: center;
+  margin: 0;
+  position: relative;
+}
+
+/* Theme selector positioning */
+.theme-selector-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.theme-selector-button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+/* Profile dropdown specific styles */
+.sidebar-dropdown-list {
+  padding: 0.25rem 0.5rem;
+}
+
+.nested-dropdown-list {
+  padding-left: 0.5rem;
+}
+
+.sidebar-dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 0.625rem 0.75rem;
+  transition: all 0.2s;
+  border-radius: 0.375rem;
+  color: var(--theme-dark);
+  background: transparent;
+  cursor: pointer;
+  margin-bottom: 0.25rem;
+  width: 100%;
+}
+
+.sidebar-dropdown-item:hover {
+  color: var(--theme-primary);
+  background: rgba(var(--sidebar-item-hover-rgb), 0.5);
+}
+
+.sidebar-dropdown-active {
+  background-color: var(--sidebar-item-active) !important;
+  color: var(--sidebar-item-active-text) !important;
+}
+
+/* Nested dropdown containers */
+.nested-dropdown-container {
+  width: 100%;
+  margin-bottom: 0.25rem;
+}
+
+.nested-dropdown-container .sidebar-dropdown-item {
+  padding-left: 1rem;
+  background: transparent;
+}
+
+.nested-dropdown-list .sidebar-dropdown-item {
+  padding-left: 1.5rem;
+  background: transparent;
+}
+
+/* Remove conflicting background styles */
+.sidebar-nested-dropdown {
+  background: transparent !important;
+}
+
+.sidebar-dropdown, .sidebar-dropdown-item {
+  background: transparent !important;
+}
+
+/* Fix for dropdown active style */
+.nested-dropdown-container button.sidebar-dropdown-active,
+.nested-dropdown-list .sidebar-dropdown-active {
+  background: hsl(var(--sidebar-item-active)) !important;
+  color: hsl(var(--sidebar-item-active-text)) !important;
+}
+
+/* Fix text visibility */
+.bg-\[hsl\(var\(--theme-dark\)\)\] {
+  color: white !important;
+}
+
+/* Make dropdown items more interactive */
+.cursor-pointer:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.login-text {
+    color: white;
+}
